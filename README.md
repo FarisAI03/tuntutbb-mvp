@@ -1,3 +1,6 @@
+<p align ="center"> 
+    <img width="327" height="327" alt="Brand image" src="https://github.com/user-attachments/assets/2e271b54-3fbd-4926-8a51-f18ec3520f1d" />
+
 # TuntutBB — Protect every ringgit
 
 TuntutBB is a move-in / move-out condition checklist tool for landlords and tenants in Malaysia. It replaces ad-hoc WhatsApp photo threads with one shared, timestamped record both sides can point back to if a deposit dispute happens.
@@ -91,5 +94,5 @@ This app has no build step and no external database, so it deploys as-is to any 
 
 - Replace JSON file storage with a real database
 - Email notification to both parties on submission (the original "manual email" concept, now automated)
-- User accounts / auth so landlords and tenants can log in and see their own records only
+- User accounts/auth so landlords and tenants can log in and see their own records only
 - PDF export of a completed checklist for legal/tribunal use
