@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New checklist — TuntutBB</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <img src="assets/logo.png" alt="TuntutBB logo">
+  <div class="brand">Tuntut<span>BB</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="checklist.html">New checklist</a>
+    <a href="records.html">Records</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h1 style="font-size:22px;">Move-in / move-out checklist</h1>
+  <p style="color:#666;font-size:14px;margin-top:-8px;">Record. Compare. Resolve with confidence.</p>
+
+  <div id="msg-area"></div>
+
+  <form id="checklist-form">
+    <div class="card">
+      <h2><span class="badge"><i>P</i></span> Property details</h2>
+      <div class="grid-2">
+        <div>
+          <label>Property address</label>
+          <input type="text" name="propertyAddress" placeholder="123 Jalan Budi, 55100 Kuala Lumpur" required>
+        </div>
+        <div>
+          <label>Unit / room</label>
+          <input type="text" name="unit" placeholder="Unit 3A" required>
+        </div>
+      </div>
+      <label>This checklist is a</label>
+      <select name="type" id="type-select">
+        <option value="move-in">Move-in</option>
+        <option value="move-out">Move-out</option>
+      </select>
+      <div id="linked-record-wrap" style="display:none;">
+        <label>Link to move-in record</label>
+        <select name="linkedRecordId" id="linked-record-select">
+          <option value="">Select the move-in record for this unit</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="badge">P</span> Parties</h2>
+      <div class="grid-2">
+        <div>
+          <label>Landlord / agent name</label>
+          <input type="text" name="landlordName" required>
+          <label>Landlord phone</label>
+          <input type="tel" name="landlordPhone">
+          <label>Landlord email</label>
+          <input type="email" name="landlordEmail">
+        </div>
+        <div>
+          <label>Tenant name</label>
+          <input type="text" name="tenantName" required>
+          <label>Tenant phone</label>
+          <input type="tel" name="tenantPhone">
+          <label>Tenant email</label>
+          <input type="email" name="tenantEmail">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="badge">C</span> Condition checklist</h2>
+      <table class="checklist-table">
+        <thead>
+          <tr><th>Item</th><th>Condition</th><th>Remarks</th><th>Photo</th></tr>
+        </thead>
+        <tbody id="items-body"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2><span class="badge">S</span> Summary</h2>
+      <label>Overall condition</label>
+      <select name="overallCondition">
+        <option value="Good">Good</option>
+        <option value="Fair">Fair</option>
+        <option value="Poor">Poor</option>
+      </select>
+      <label>Any existing issues?</label>
+      <select name="existingIssues">
+        <option value="no">No</option>
+        <option value="yes">Yes</option>
+      </select>
+      <label>Notes</label>
+      <textarea name="notes" placeholder="e.g. Minor wear and tear. No major issues."></textarea>
+    </div>
+
+    <button type="submit" class="btn" style="width:100%;padding:14px;">Submit checklist</button>
+  </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

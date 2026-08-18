@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Records — TuntutBB</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <img src="assets/logo.png" alt="TuntutBB logo">
+  <div class="brand">Tuntut<span>BB</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="checklist.html">New checklist</a>
+    <a href="records.html">Records</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h1 style="font-size:22px;">Checklist records</h1>
+  <div class="card" id="records-list">
+    <p style="color:#666;font-size:14px;">Loading records...</p>
+  </div>
+
+  <div id="compare-section"></div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  loadRecordsList();
+</script>
+</body>
+</html>

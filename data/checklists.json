@@ -1,0 +1,91 @@
+[
+  {
+    "id": "614a9cd3-ac06-46c6-b2d7-d16850072b42",
+    "type": "move-in",
+    "propertyAddress": "123 Jalan Budi,59500 Kuala lumpur",
+    "unit": "Unit 3A",
+    "landlordName": "Hakim",
+    "landlordPhone": "011645273",
+    "landlordEmail": "hakim@gmail.com",
+    "tenantName": "Budin",
+    "tenantPhone": "012557899",
+    "tenantEmail": "budin@gmail.com",
+    "overallCondition": "Fair",
+    "existingIssues": "yes",
+    "notes": "Windows handles start to came off",
+    "items": [
+      {
+        "name": "Wall",
+        "condition": "Good",
+        "remark": "",
+        "photoIndex": 0,
+        "photo": "/uploads/d909783d-e40d-4d5f-9c77-bc31a7013ec8.jpg"
+      },
+      {
+        "name": "Floor",
+        "condition": "Good",
+        "remark": "",
+        "photoIndex": 1,
+        "photo": "/uploads/2ca4c278-ed50-470f-9b52-251eb1d910ef.jpg"
+      },
+      {
+        "name": "Ceiling",
+        "condition": "Good",
+        "remark": "",
+        "photoIndex": 2,
+        "photo": "/uploads/730f1def-46d6-4350-8ba5-785a58988764.jpg"
+      },
+      {
+        "name": "Door & Lock",
+        "condition": "Good",
+        "remark": "",
+        "photoIndex": 3,
+        "photo": "/uploads/e3352842-0e06-40f8-b7c7-7b7d04cb5b57.jpg"
+      },
+      {
+        "name": "Window",
+        "condition": "Poor",
+        "remark": "",
+        "photoIndex": 4,
+        "photo": "/uploads/b016db84-9c7a-4772-83ee-6bc163c6f4c7.jpg"
+      },
+      {
+        "name": "Lights",
+        "condition": "Good",
+        "remark": "",
+        "photoIndex": 5,
+        "photo": "/uploads/126f4960-2718-4eb7-93aa-87029b055e05.jpg"
+      },
+      {
+        "name": "Fan / AC",
+        "condition": "Good",
+        "remark": "",
+        "photoIndex": 6,
+        "photo": "/uploads/099afb01-b091-4aad-bfe3-9cd74b800d8e.jpg"
+      },
+      {
+        "name": "Kitchen",
+        "condition": "Good",
+        "remark": "",
+        "photoIndex": null,
+        "photo": null
+      },
+      {
+        "name": "Bathroom",
+        "condition": "Good",
+        "remark": "",
+        "photoIndex": null,
+        "photo": null
+      },
+      {
+        "name": "Electrical Outlets",
+        "condition": "Good",
+        "remark": "",
+        "photoIndex": null,
+        "photo": null
+      }
+    ],
+    "linkedRecordId": null,
+    "createdAt": "2026-08-18T01:41:55.959Z"
+  }
+]
