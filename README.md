@@ -1,3 +1,6 @@
+<p align = "center">
+<img width="400" height="400" alt="Brand image" src="https://github.com/user-attachments/assets/33b29842-fadf-42fc-a6f3-04b8f0618a65" />
+
 # TuntutBB — Protect every ringgit
 
 TuntutBB is a move-in / move-out condition checklist tool for landlords and tenants in Malaysia. It replaces ad-hoc WhatsApp photo threads with one shared, timestamped record both sides can point back to if a deposit dispute happens.
