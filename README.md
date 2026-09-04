@@ -1,6 +1,3 @@
-<p align ="center"> 
-    <img width="327" height="327" alt="Brand image" src="https://github.com/user-attachments/assets/2e271b54-3fbd-4926-8a51-f18ec3520f1d" />
-
 # TuntutBB — Protect every ringgit
 
 TuntutBB is a move-in / move-out condition checklist tool for landlords and tenants in Malaysia. It replaces ad-hoc WhatsApp photo threads with one shared, timestamped record both sides can point back to if a deposit dispute happens.
@@ -9,9 +6,12 @@ This repo is the **early-access MVP**: a real, working website (not a mockup) th
 
 ## What it does
 
-1. **Move-in checklist** — landlord and tenant fill in a room-by-room condition checklist together and attach a phone photo for each item.
-2. **Move-out checklist** — the same checklist is filled in again at move-out, linked to the original move-in record.
-3. **Compare** — TuntutBB automatically compares move-in vs move-out condition per item, flagging what changed.
+1. **Terms & Conditions gate** (`terms.html`) — before anyone can submit a checklist, they review the agreement letter and an estimated damage cost schedule (e.g. RM250 for a broken door lock), and must tick "I agree" to proceed. This is stored in the browser session, not a real e-signature — a placeholder for a proper digital signature/e-stamp flow post-MVP.
+2. **Move-in checklist** — landlord and tenant fill in a room-by-room condition checklist together and attach a phone photo for each item. Any item marked "Fair"/"Poor" shows a live estimated deduction, calculated from the agreed cost schedule.
+3. **Move-out checklist** — the same checklist is filled in again at move-out, linked to the original move-in record.
+4. **Condition report** — a standalone, landlord-only checklist type used when a unit becomes vacant, to check whether maintenance is needed before the next tenant moves in. Not linked to any tenant.
+5. **Compare** — TuntutBB automatically compares move-in vs move-out condition per item, flagging what changed.
+6. **History timeline** (`history.html`) — every checklist and flagged issue for a given unit, shown in chronological order, so both landlord and tenant can see exactly when an issue first appeared.
 
 ## Tech stack
 
@@ -25,18 +25,21 @@ This repo is the **early-access MVP**: a real, working website (not a mockup) th
 ## Project structure
 
 ```
-tuntutbb-mvp/P
+tuntutbb-mvp/
 ├── server.js              # Express app entry point
 ├── package.json
 ├── routes/
-│   └── checklist.js       # API: create, list, fetch, compare checklists
+│   └── checklist.js       # API: create, list, fetch, compare, history, damage rates
 ├── data/
-│   └── checklists.json    # JSON "database" — all checklist records
+│   ├── checklists.json    # JSON "database" — all checklist records
+│   └── damage-rates.json  # Cost schedule referenced by Terms & Conditions
 ├── uploads/                # Uploaded condition photos (gitignored, kept via .gitkeep)
 └── public/                 # Frontend (served statically by Express)
     ├── index.html          # Landing page
-    ├── checklist.html      # Move-in / move-out checklist form
+    ├── terms.html          # Terms & Conditions + damage cost schedule (must accept before checklist)
+    ├── checklist.html      # Move-in / move-out / condition-report checklist form
     ├── records.html        # List of submitted checklists + comparison view
+    ├── history.html        # Chronological issue/event timeline per unit
     ├── style.css
     ├── script.js
     └── assets/logo.png
@@ -85,17 +88,18 @@ This app has no build step and no external database, so it deploys as-is to any 
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `POST` | `/api/checklists` | Submit a new checklist (multipart form: fields + `photos` files) |
+| `POST` | `/api/checklists` | Submit a new checklist (multipart form: fields + `photos` files). `type` is `move-in`, `move-out`, or `condition-report`. Response includes `estimatedDeduction` and `needsMaintenance`. |
 | `GET` | `/api/checklists` | List all checklists (optional `?propertyAddress=` filter) |
 | `GET` | `/api/checklists/:id` | Get a single checklist record |
 | `GET` | `/api/checklists/:id/compare` | Compare a move-out record against its linked move-in record |
+| `GET` | `/api/checklists/meta/damage-rates` | Get the damage cost schedule shown on the Terms & Conditions page |
+| `GET` | `/api/checklists/meta/history?propertyAddress=&unit=` | Chronological timeline of every submission and flagged issue for a unit |
+
+**Estimated deduction logic:** any item marked "Fair" or "Poor" is looked up against `data/damage-rates.json` and added to the record's `estimatedDeduction` total. This is a reference figure only — actual deposit deductions still require landlord/tenant agreement or the tenancy agreement's terms. To change the rates, edit `data/damage-rates.json` directly.
 
 ## Roadmap beyond MVP
 
 - Replace JSON file storage with a real database
 - Email notification to both parties on submission (the original "manual email" concept, now automated)
-- User accounts/auth so landlords and tenants can log in and see their own records only
+- User accounts / auth so landlords and tenants can log in and see their own records only
 - PDF export of a completed checklist for legal/tribunal use
-
-## Website MVP Demo Link
-https://tuntutbb-mvp.onrender.com

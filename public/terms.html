@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms & Conditions — TuntutBB</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <img src="assets/logo.png" alt="TuntutBB logo">
+  <div class="brand">Tuntut<span>BB</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="checklist.html">New checklist</a>
+    <a href="records.html">Records</a>
+    <a href="summary.html">Summary</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h1 style="font-size:22px;">Terms & Conditions</h1>
+  <p style="color:#666;font-size:14px;margin-top:-8px;">Please review before starting a checklist. This must be accepted by both landlord and tenant.</p>
+
+  <div class="card">
+    <h2><span class="badge">1</span> Agreement letter</h2>
+    <p style="font-size:13px;color:#444;line-height:1.6;">
+      By using TuntutBB, both the landlord and tenant agree that the completed move-in and move-out checklists —
+      including photos, condition notes, and typed signatures — form a shared, mutually-acknowledged record of the
+      unit's condition. This record may be referenced by either party, or by the Tribunal for Homebuyer Claims /
+      Small Claims Court, in the event of a deposit dispute.
+    </p>
+    <p style="font-size:13px;color:#444;line-height:1.6;">
+      TuntutBB acts only as a neutral record-keeper at this MVP stage. It does not hold, transfer, or guarantee
+      any deposit amount — the deposit itself remains held under the existing tenancy agreement between landlord
+      and tenant.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2><span class="badge">2</span> Estimated damage deduction schedule</h2>
+    <p style="font-size:13px;color:#444;">
+      These are <strong>reference starting values</strong> to guide fair, transparent deductions — not fixed legal amounts.
+      Any item marked "Fair" or "Poor" condition at move-out will show an estimated deduction based on this schedule.
+      Landlord and tenant can still negotiate the final amount; TuntutBB simply removes the guesswork.
+    </p>
+    <table class="checklist-table" id="rates-table">
+      <thead><tr><th>Item</th><th>Fair condition</th><th>Poor condition</th></tr></thead>
+      <tbody><tr><td colspan="3" style="color:#999;">Loading rates...</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="badge">3</span> Data & privacy</h2>
+    <p style="font-size:13px;color:#444;line-height:1.6;">
+      Photos and checklist details are stored to build a condition history for the unit, visible to the landlord and
+      tenant(s) involved in that unit's records. Do not upload photos containing unrelated personal or sensitive
+      information.
+    </p>
+  </div>
+
+  <div class="card">
+    <label style="display:flex;align-items:flex-start;gap:8px;font-size:14px;color:#1a1a1a;">
+      <input type="checkbox" id="agree-checkbox" style="width:auto;margin-top:3px;">
+      I have read and agree to the Terms & Conditions, including the estimated damage deduction schedule above.
+    </label>
+    <button class="btn" id="continue-btn" style="width:100%;padding:14px;margin-top:16px;" disabled>Continue to checklist</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  loadRatesTable();
+  const checkbox = document.getElementById('agree-checkbox');
+  const continueBtn = document.getElementById('continue-btn');
+  checkbox.addEventListener('change', () => { continueBtn.disabled = !checkbox.checked; });
+  continueBtn.addEventListener('click', () => {
+    sessionStorage.setItem('tuntutbb_agreed_terms', 'true');
+    window.location.href = 'checklist.html';
+  });
+</script>
+</body>
+</html>

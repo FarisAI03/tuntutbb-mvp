@@ -1,0 +1,10 @@
+{
+  "currency": "MYR",
+  "note": "Estimated deduction amounts per item condition, used to calculate a suggested deposit deduction. These are starting reference values agreed in the Terms & Conditions — actual deductions still require landlord and tenant agreement, or resolution per the tenancy agreement.",
+  "rates": [
+    { "item": "Wall", "fairCost": 50, "poorCost": 150 },
+    { "item": "Ceiling", "fairCost": 60, "poorCost": 200 },
+    { "item": "Door & Lock", "fairCost": 100, "poorCost": 250 },
+    { "item": "Kitchen Cabinet", "fairCost": 100, "poorCost": 300 }
+  ]
+}

@@ -11,7 +11,34 @@ const { v4: uuidv4 } = require('uuid');
 
 const router = express.Router();
 const DATA_FILE = path.join(__dirname, '..', 'data', 'checklists.json');
+const RATES_FILE = path.join(__dirname, '..', 'data', 'damage-rates.json');
 const UPLOAD_DIR = path.join(__dirname, '..', 'uploads');
+
+// --- Damage rate schedule helpers ---
+function readRates() {
+  if (!fs.existsSync(RATES_FILE)) return { currency: 'MYR', note: '', rates: [] };
+  return JSON.parse(fs.readFileSync(RATES_FILE, 'utf-8'));
+}
+
+// Estimate a deposit deduction total for a set of items based on the rate schedule.
+// "Good" condition items cost nothing; "Fair"/"Poor" use the matching rate.
+function estimateDeduction(items) {
+  const { rates } = readRates();
+  let total = 0;
+  const breakdown = [];
+  items.forEach(item => {
+    const rate = rates.find(r => r.item === item.name);
+    if (!rate) return;
+    let cost = 0;
+    if (item.condition === 'Fair') cost = rate.fairCost;
+    if (item.condition === 'Poor') cost = rate.poorCost;
+    if (cost > 0) {
+      total += cost;
+      breakdown.push({ item: item.name, condition: item.condition, cost });
+    }
+  });
+  return { total, breakdown };
+}
 
 // --- Multer setup: accept phone-captured or uploaded photos ---
 const storage = multer.diskStorage({
@@ -60,9 +87,16 @@ router.post('/', upload.array('photos', 20), (req, res) => {
       return { ...item, photo: null };
     });
 
+    // type: move-in, move-out, or condition-report (standalone, landlord-only vacancy check)
+    const validTypes = ['move-in', 'move-out', 'condition-report'];
+    const type = validTypes.includes(body.type) ? body.type : 'move-in';
+
+    const deduction = estimateDeduction(itemsWithPhotos);
+    const needsMaintenance = itemsWithPhotos.some(i => i.condition === 'Poor');
+
     const record = {
       id: uuidv4(),
-      type: body.type === 'move-out' ? 'move-out' : 'move-in',
+      type,
       propertyAddress: body.propertyAddress || '',
       unit: body.unit || '',
       landlordName: body.landlordName || '',
@@ -76,6 +110,10 @@ router.post('/', upload.array('photos', 20), (req, res) => {
       notes: body.notes || '',
       items: itemsWithPhotos,
       linkedRecordId: body.linkedRecordId || null, // links move-out to its move-in
+      estimatedDeduction: deduction.total,
+      deductionBreakdown: deduction.breakdown,
+      needsMaintenance, // true if any item logged as "Poor" — flags unit for upkeep before next tenant
+      agreedTerms: body.agreedTerms === 'true',
       createdAt: new Date().toISOString()
     };
 
@@ -131,6 +169,49 @@ router.get('/:id/compare', (req, res) => {
   });
 
   res.json({ moveIn, moveOut: record, comparison });
+});
+
+// --- GET /api/checklists/meta/damage-rates : the T&C-referenced cost schedule ---
+router.get('/meta/damage-rates', (req, res) => {
+  res.json(readRates());
+});
+
+// --- GET /api/checklists/meta/history : chronological event timeline for a unit ---
+// Flattens every checklist submission for a property+unit into a single timeline,
+// so landlord and tenant can see exactly when each issue was first logged.
+router.get('/meta/history', (req, res) => {
+  const { propertyAddress, unit } = req.query;
+  if (!propertyAddress || !unit) {
+    return res.status(400).json({ error: 'propertyAddress and unit query params are required' });
+  }
+  const records = readData()
+    .filter(r => r.propertyAddress === propertyAddress && r.unit === unit)
+    .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+
+  const events = [];
+  records.forEach(r => {
+    events.push({
+      recordId: r.id,
+      type: r.type,
+      date: r.createdAt,
+      summary: `${r.type.replace('-', ' ')} submitted by ${r.tenantName || 'tenant'} — overall: ${r.overallCondition || 'n/a'}`,
+      estimatedDeduction: r.estimatedDeduction,
+      needsMaintenance: r.needsMaintenance
+    });
+    // Also surface individual flagged items as their own timeline entries
+    r.items.filter(i => i.condition === 'Fair' || i.condition === 'Poor').forEach(i => {
+      events.push({
+        recordId: r.id,
+        type: 'issue',
+        date: r.createdAt,
+        summary: `${i.name} logged as ${i.condition}${i.remark ? ' — ' + i.remark : ''} (in ${r.type.replace('-', ' ')})`,
+        photo: i.photo
+      });
+    });
+  });
+
+  events.sort((a, b) => new Date(a.date) - new Date(b.date));
+  res.json(events);
 });
 
 module.exports = router;

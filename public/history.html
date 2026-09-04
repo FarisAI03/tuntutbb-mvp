@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>History — TuntutBB</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <img src="assets/logo.png" alt="TuntutBB logo">
+  <div class="brand">Tuntut<span>BB</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="checklist.html">New checklist</a>
+    <a href="records.html">Records</a>
+    <a href="summary.html">Summary</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h1 style="font-size:22px;" id="history-title">Unit history</h1>
+  <p style="color:#666;font-size:14px;margin-top:-8px;">Every submission and flagged issue for this unit, in order — so both sides can see exactly when something came up.</p>
+
+  <div class="filter-tabs" id="history-tabs"></div>
+
+  <div class="card" id="history-list">
+    <p style="color:#666;font-size:14px;">Loading history...</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  loadHistoryPage();
+</script>
+</body>
+</html>
